@@ -84,7 +84,7 @@ matplotlib==3.11.2
 matplotlib-inline==0.2.2
 mistune==3.4.0
 multidict==7.2.1
-narwhals==2.29.0
+narwhals==2.30.0
 nba_api==1.12.0
 nbclient==0.11.0
 nbconvert==7.17.2
