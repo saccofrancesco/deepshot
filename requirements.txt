@@ -43,7 +43,7 @@ httpcore2==2.18.1
 httptools==0.9.0
 httpx==0.29.0
 httpx2==2.18.1
-idna==3.21
+idna==3.22
 ifaddr==0.2.0
 imbalanced-learn==0.14.2
 ipykernel==7.4.0
@@ -151,7 +151,7 @@ setuptools==84.2.1
 shap==0.54.1
 simple-websocket==1.1.0
 six==1.17.0
-sklearn-compat==0.1.6
+sklearn-compat==0.1.7
 slicer==0.0.8
 soupsieve==4.1.4
 SQLAlchemy==2.1.10
