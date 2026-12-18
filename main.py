@@ -308,39 +308,35 @@ def extract_games(date: str) -> list[dict[str, str | int | float]]:
 
 
 @lru_cache(maxsize=128)
-def find_most_recent_stats(
+def find_game_date_stats(
     team_name: str, target_date: str
-) -> tuple[list[str], list[str]]:
+) -> tuple[list[str] | None, list[str] | None]:
     """
-    Retrieve the most recent available statistics for a team before a given date.
+    Retrieve pre-game statistics for a team on the exact scheduled date.
 
-    This function searches cached, in-memory team statistics and returns the
-    latest statistics entry that occurred strictly before the specified
-    target date. Results are memoized using an LRU cache to speed up repeated
-    lookups for the same team and date.
+    The averages file is keyed to scheduled game dates, with each row already
+    excluding that game's performance. Exact-date lookup prevents an extra
+    game of lag. Results are memoized for repeated lookups.
 
     Parameters
     ----------
     team_name : str
         Name of the team whose statistics are requested.
     target_date : str
-        Cutoff date in `YYYY-MM-DD` format. Only statistics recorded
-        before this date are considered.
+        Scheduled game date whose pre-game statistics are requested.
 
     Returns
     -------
-    tuple[list[str], list[str]]
+    tuple[list[str] | None, list[str] | None]
         A tuple containing:
         - A list of statistic column names
         - A list of corresponding statistic values
 
-        Returns `(None, None)` if the team is not found or no prior
-        statistics exist for the given date.
+        Returns `(None, None)` if no row exists for that exact team and date.
 
     Notes
     -----
-    - Date comparison is performed lexicographically and assumes
-      `YYYY-MM-DD` formatting.
+    - Date comparison assumes `YYYY-MM-DD` formatting.
     - The returned columns and values exclude the `date` and `team`
       fields.
     - This function relies on globally loaded data structures
@@ -352,8 +348,10 @@ def find_most_recent_stats(
         return (None, None)
 
     for date_str, row in team_stats_data[team_name]:
-        if date_str < target_date:
+        if date_str == target_date:
             return (headers[2:], row[2:])  # Skip date and team name
+        if date_str < target_date:
+            break
 
     return (None, None)
 
@@ -556,7 +554,7 @@ class GameList:
         Controller class responsible for rendering game cards for a given date.
 
         This class retrieves scheduled games for a specific date, enriches them
-        with the most recent available team statistics, runs model predictions
+        with exact-date pre-game team statistics, runs model predictions
         to estimate game outcomes, and renders a `GameCard` UI component for
         each game.
 
@@ -567,8 +565,8 @@ class GameList:
 
         Notes
         -----
-        - Team statistics are retrieved using cached historical data to avoid
-          data leakage.
+        - Team statistics are retrieved from the exact-date pre-game feature
+          rows, which exclude the scheduled game itself.
         - Predictions are generated using a pre-trained machine learning model.
         - This class orchestrates data extraction, feature preparation,
           prediction, and UI rendering.
@@ -606,17 +604,33 @@ class GameList:
         try:
             games: list[dict[str, str | int | float]] = list()
             for game in extract_games(self.date):
-                stat_label, stats = find_most_recent_stats(game["home_team"], self.date)
-                for i, _ in enumerate(stat_label):
-                    game[f"home_{stat_label[i]}"] = stats[i]
-                stat_label, stats = find_most_recent_stats(game["away_team"], self.date)
-                for i, _ in enumerate(stat_label):
-                    game[f"away_{stat_label[i]}"] = stats[i]
+                home_labels, home_stats = find_game_date_stats(
+                    game["home_team"], self.date
+                )
+                away_labels, away_stats = find_game_date_stats(
+                    game["away_team"], self.date
+                )
+                if (
+                    home_labels is None
+                    or home_stats is None
+                    or away_labels is None
+                    or away_stats is None
+                ):
+                    print(
+                        f"Skipping game on {self.date}: "
+                        "pre-game stats are unavailable"
+                    )
+                    continue
+
+                for i, label in enumerate(home_labels):
+                    game[f"home_{label}"] = home_stats[i]
+                for i, label in enumerate(away_labels):
+                    game[f"away_{label}"] = away_stats[i]
                 games.append(game)
 
-            # Check if games is empty
+            # Check if any games have usable pre-game features
             if not games:
-                print("No games found for this date")
+                print(f"No games with pre-game stats found for {self.date}")
                 return
 
             # Convert data into DataFrame
