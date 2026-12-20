@@ -27,7 +27,7 @@ colorlog==6.12.0
 comm==0.2.3
 contourpy==1.4.0
 cycler==0.12.1
-debugpy==1.8.22
+debugpy==1.8.23
 decorator==5.3.2
 defusedxml==0.7.1
 docutils==0.23.2
@@ -153,10 +153,10 @@ simple-websocket==1.1.0
 six==1.17.0
 sklearn-compat==0.1.7
 slicer==0.0.8
-soupsieve==4.1.5
+soupsieve==4.1.6
 SQLAlchemy==2.1.10
 stack-data==0.6.3
-starlette==1.11.1
+starlette==1.11.2
 terminado==0.19.0
 threadpoolctl==3.8.0
 tinycss2==1.5.1
@@ -164,7 +164,7 @@ tornado==6.6.2
 tqdm==4.70.2
 traitlets==5.16.1
 truststore==0.10.5
-turbohtml==1.17.4
+turbohtml==1.17.5
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6
