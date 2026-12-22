@@ -32,7 +32,7 @@ decorator==5.3.2
 defusedxml==0.7.1
 docutils==0.23.2
 executing==2.3.0
-fastapi==0.168.3
+fastapi==0.168.4
 fastjsonschema==2.22.3
 fonttools==4.69.1
 fqdn==1.6.0
