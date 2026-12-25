@@ -129,7 +129,7 @@ pyobjc-framework-WebKit==13.1
 pyparsing==3.3.4
 python-dateutil==4.0.0
 python-dotenv==1.2.4
-python-engineio==4.15.3
+python-engineio==4.16.0
 python-json-logger==4.2.0
 python-multipart==0.0.37
 python-socketio==5.20.0
@@ -142,7 +142,7 @@ requests==2.34.2
 rfc3339-validator==0.1.4
 rfc3986-validator==0.1.1
 rfc3987-syntax==1.1.0
-rpds-py==2026.9.1
+rpds-py==2026.12.2
 scikit-learn==1.10.0
 scipy==1.18.1
 seaborn==0.13.2
@@ -164,7 +164,7 @@ tornado==6.6.2
 tqdm==4.70.2
 traitlets==5.16.1
 truststore==0.10.5
-turbohtml==1.17.5
+turbohtml==1.18.0
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6
